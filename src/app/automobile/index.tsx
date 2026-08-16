@@ -10,64 +10,9 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
-const filters = ["Tous", "Vente", "Location", "Chauffeur"];
+import { listings } from "./listings";
 
-const listings = [
-  {
-    id: "vente-1",
-    name: "Toyota Corolla 2018",
-    category: "Vente",
-    price: "6 500 000 FCFA",
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600",
-  },
-  {
-    id: "vente-2",
-    name: "Hyundai Tucson 2020",
-    category: "Vente",
-    price: "12 000 000 FCFA",
-    rating: "4.8",
-    image:
-      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600",
-  },
-  {
-    id: "location-1",
-    name: "Location berline (jour)",
-    category: "Location",
-    price: "25 000 FCFA/jour",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600",
-  },
-  {
-    id: "location-2",
-    name: "Location SUV (jour)",
-    category: "Location",
-    price: "40 000 FCFA/jour",
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600",
-  },
-  {
-    id: "chauffeur-1",
-    name: "Chauffeur particulier",
-    category: "Chauffeur",
-    price: "50 000 FCFA/mois",
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600",
-  },
-  {
-    id: "chauffeur-2",
-    name: "Chauffeur occasionnel",
-    category: "Chauffeur",
-    price: "10 000 FCFA/jour",
-    rating: "4.4",
-    image:
-      "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600",
-  },
-];
+const filters = ["Tous", "Vente", "Location", "Chauffeur"];
 
 export default function AutomobileScreen() {
   const router = useRouter();
@@ -76,7 +21,7 @@ export default function AutomobileScreen() {
   const filtered =
     activeFilter === "Tous"
       ? listings
-      : listings.filter((l) => l.category === activeFilter);
+      : listings.filter((listing) => listing.category === activeFilter);
 
   return (
     <View className="flex-1 bg-[#071D33]">
@@ -84,7 +29,6 @@ export default function AutomobileScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* HEADER */}
         <View className="flex-row items-center justify-between px-5 pt-16">
           <TouchableOpacity
             onPress={() => router.back()}
@@ -100,12 +44,11 @@ export default function AutomobileScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* SEARCH */}
         <View className="mx-5 mt-6 flex-row items-center rounded-2xl bg-[#102A43] px-4">
           <Ionicons name="search-outline" size={22} color="#8FA0B3" />
 
           <TextInput
-            placeholder="Véhicule, location, chauffeur..."
+            placeholder="Vehicule, location, chauffeur..."
             placeholderTextColor="#8295AA"
             className="ml-3 flex-1 py-4 text-[15px] text-white"
           />
@@ -115,19 +58,19 @@ export default function AutomobileScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* FILTERS */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
           className="mt-5"
         >
-          {filters.map((f) => {
-            const active = f === activeFilter;
+          {filters.map((filter) => {
+            const active = filter === activeFilter;
+
             return (
               <TouchableOpacity
-                key={f}
-                onPress={() => setActiveFilter(f)}
+                key={filter}
+                onPress={() => setActiveFilter(filter)}
                 className={`rounded-full px-4 py-2.5 ${
                   active ? "bg-[#FFD21C]" : "bg-[#102A43]"
                 }`}
@@ -137,27 +80,26 @@ export default function AutomobileScreen() {
                     active ? "text-[#071D33]" : "text-[#8FA0B3]"
                   }`}
                 >
-                  {f}
+                  {filter}
                 </Text>
               </TouchableOpacity>
             );
           })}
         </ScrollView>
 
-        {/* LISTINGS */}
         <View className="mt-6 px-5">
           {filtered.map((listing) => (
             <TouchableOpacity
               key={listing.id}
+              activeOpacity={0.9}
+              onPress={() => router.push(`/automobile/${listing.id}`)}
               className="mb-4 flex-row overflow-hidden rounded-[22px] bg-white"
             >
-              <View style={{ width: 110, height: 110 }}>
-                <Image
-                  source={{ uri: listing.image }}
-                  style={{ width: 110, height: 110 }}
-                  resizeMode="cover"
-                />
-              </View>
+              <Image
+                source={{ uri: listing.image }}
+                style={{ width: 110, height: 110 }}
+                resizeMode="cover"
+              />
 
               <View className="flex-1 justify-center p-3">
                 <View className="flex-row items-start justify-between">
@@ -168,9 +110,7 @@ export default function AutomobileScreen() {
                     {listing.name}
                   </Text>
 
-                  <TouchableOpacity className="ml-2">
-                    <Ionicons name="heart-outline" size={18} color="#8B95A1" />
-                  </TouchableOpacity>
+                  <Ionicons name="chevron-forward" size={18} color="#8B95A1" />
                 </View>
 
                 <Text className="mt-1 text-[11px] text-[#8B95A1]">

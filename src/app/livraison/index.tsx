@@ -9,7 +9,8 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { products } from "./products";
+import { useCartStore } from "../../store/cartStore";
+import { formatPrice, products } from "./products";
 
 const filters = [
   "Tous",
@@ -24,6 +25,10 @@ const filters = [
 
 export default function LivraisonScreen() {
   const router = useRouter();
+  const addToCart = useCartStore((state) => state.addToCart);
+  const itemCount = useCartStore((state) =>
+    state.items.reduce((total, item) => total + item.quantity, 0)
+  );
 
   const [activeFilter, setActiveFilter] = useState("Tous");
   const [search, setSearch] = useState("");
@@ -87,12 +92,13 @@ export default function LivraisonScreen() {
               color="#FFFFFF"
             />
 
-            {/* Badge panier */}
-            <View className="absolute right-1 top-1 h-4 min-w-4 items-center justify-center rounded-full bg-[#FFD21C] px-1">
-              <Text className="text-[9px] font-bold text-[#071D33]">
-                0
-              </Text>
-            </View>
+            {itemCount > 0 && (
+              <View className="absolute right-1 top-1 h-4 min-w-4 items-center justify-center rounded-full bg-[#FFD21C] px-1">
+                <Text className="text-[9px] font-bold text-[#071D33]">
+                  {itemCount > 99 ? "99+" : itemCount}
+                </Text>
+              </View>
+            )}
           </TouchableOpacity>
         </View>
 
@@ -271,13 +277,19 @@ export default function LivraisonScreen() {
 
                 <View className="mt-3 flex-row items-center justify-between">
                   <Text className="text-[12px] font-extrabold text-[#071D33]">
-                    {product.price}
+                    {formatPrice(product.price)}
                   </Text>
 
                   <TouchableOpacity
                     onPress={(event) => {
                       event.stopPropagation();
-                      // On connectera le panier ici
+                      addToCart({
+                        id: product.id,
+                        name: product.name,
+                        category: product.category,
+                        price: product.price,
+                        image: product.image,
+                      });
                     }}
                     className="h-8 w-8 items-center justify-center rounded-full bg-[#FFD21C]"
                   >

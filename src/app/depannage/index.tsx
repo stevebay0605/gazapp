@@ -10,64 +10,9 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
-const filters = ["Tous", "Automobile", "Froid & clim", "Électricité"];
+import { services } from "./services";
 
-const services = [
-  {
-    id: "auto-batterie",
-    name: "Dépannage batterie",
-    category: "Automobile",
-    price: "5 000 FCFA",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600",
-  },
-  {
-    id: "auto-pneu",
-    name: "Changement pneu",
-    category: "Automobile",
-    price: "4 000 FCFA",
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600",
-  },
-  {
-    id: "clim-entretien",
-    name: "Entretien climatiseur",
-    category: "Froid & clim",
-    price: "10 000 FCFA",
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1631545806609-42817be0d804?w=600",
-  },
-  {
-    id: "frigo-reparation",
-    name: "Réparation frigo",
-    category: "Froid & clim",
-    price: "12 000 FCFA",
-    rating: "4.4",
-    image:
-      "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600",
-  },
-  {
-    id: "elec-installation",
-    name: "Installation électrique",
-    category: "Électricité",
-    price: "15 000 FCFA",
-    rating: "4.8",
-    image:
-      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600",
-  },
-  {
-    id: "elec-urgence",
-    name: "Dépannage électrique urgent",
-    category: "Électricité",
-    price: "8 000 FCFA",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1621905252472-943afaa20e20?w=600",
-  },
-];
+const filters = ["Tous", "Automobile", "Froid & clim", "Electricite"];
 
 export default function DepannageScreen() {
   const router = useRouter();
@@ -76,7 +21,7 @@ export default function DepannageScreen() {
   const filtered =
     activeFilter === "Tous"
       ? services
-      : services.filter((s) => s.category === activeFilter);
+      : services.filter((service) => service.category === activeFilter);
 
   return (
     <View className="flex-1 bg-[#071D33]">
@@ -84,7 +29,6 @@ export default function DepannageScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* HEADER */}
         <View className="flex-row items-center justify-between px-5 pt-16">
           <TouchableOpacity
             onPress={() => router.back()}
@@ -93,19 +37,18 @@ export default function DepannageScreen() {
             <Ionicons name="chevron-back" size={22} color="#FFFFFF" />
           </TouchableOpacity>
 
-          <Text className="text-lg font-bold text-white">Dépannage</Text>
+          <Text className="text-lg font-bold text-white">Depannage</Text>
 
           <TouchableOpacity className="h-11 w-11 items-center justify-center rounded-full bg-[#102A43]">
             <Ionicons name="call-outline" size={19} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
 
-        {/* SEARCH */}
         <View className="mx-5 mt-6 flex-row items-center rounded-2xl bg-[#102A43] px-4">
           <Ionicons name="search-outline" size={22} color="#8FA0B3" />
 
           <TextInput
-            placeholder="Auto, climatisation, électricité..."
+            placeholder="Auto, climatisation, electricite..."
             placeholderTextColor="#8295AA"
             className="ml-3 flex-1 py-4 text-[15px] text-white"
           />
@@ -115,19 +58,19 @@ export default function DepannageScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* FILTERS */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
           className="mt-5"
         >
-          {filters.map((f) => {
-            const active = f === activeFilter;
+          {filters.map((filter) => {
+            const active = filter === activeFilter;
+
             return (
               <TouchableOpacity
-                key={f}
-                onPress={() => setActiveFilter(f)}
+                key={filter}
+                onPress={() => setActiveFilter(filter)}
                 className={`rounded-full px-4 py-2.5 ${
                   active ? "bg-[#FFD21C]" : "bg-[#102A43]"
                 }`}
@@ -137,18 +80,19 @@ export default function DepannageScreen() {
                     active ? "text-[#071D33]" : "text-[#8FA0B3]"
                   }`}
                 >
-                  {f}
+                  {filter}
                 </Text>
               </TouchableOpacity>
             );
           })}
         </ScrollView>
 
-        {/* SERVICE GRID */}
         <View className="mt-6 flex-row flex-wrap justify-between px-5">
           {filtered.map((service) => (
             <TouchableOpacity
               key={service.id}
+              activeOpacity={0.9}
+              onPress={() => router.push(`/depannage/${service.id}`)}
               className="mb-4 w-[47%] overflow-hidden rounded-[22px] bg-white"
             >
               <View style={{ height: 120, width: "100%", position: "relative" }}>
@@ -183,9 +127,9 @@ export default function DepannageScreen() {
                     {service.price}
                   </Text>
 
-                  <TouchableOpacity className="h-7 w-7 items-center justify-center rounded-full bg-[#FFD21C]">
-                    <Ionicons name="add" size={16} color="#071D33" />
-                  </TouchableOpacity>
+                  <View className="h-7 w-7 items-center justify-center rounded-full bg-[#FFD21C]">
+                    <Ionicons name="chevron-forward" size={16} color="#071D33" />
+                  </View>
                 </View>
               </View>
             </TouchableOpacity>

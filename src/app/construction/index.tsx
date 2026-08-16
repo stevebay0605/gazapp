@@ -10,9 +10,11 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
+import { services } from "./services";
+
 const filters = [
   "Tous",
-  "Maçonnerie",
+  "Maconnerie",
   "Carrelage",
   "Architecture",
   "Vente de plans",
@@ -22,81 +24,6 @@ const filters = [
   "Soudure",
 ];
 
-const services = [
-  {
-    id: "maconnerie",
-    name: "Maçon qualifié (journée)",
-    category: "Maçonnerie",
-    price: "15 000 FCFA",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1541976590-713941681591?w=600",
-  },
-  {
-    id: "carrelage",
-    name: "Pose de carrelage (m²)",
-    category: "Carrelage",
-    price: "5 000 FCFA",
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1615529182904-14819c35db37?w=600",
-  },
-  {
-    id: "architecture",
-    name: "Plan architectural",
-    category: "Architecture",
-    price: "150 000 FCFA",
-    rating: "4.8",
-    image:
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600",
-  },
-  {
-    id: "vente-plans",
-    name: "Plan de maison type",
-    category: "Vente de plans",
-    price: "50 000 FCFA",
-    rating: "4.4",
-    image:
-      "https://images.unsplash.com/photo-1503387837-b154d5074bd2?w=600",
-  },
-  {
-    id: "charpente",
-    name: "Charpentier (journée)",
-    category: "Charpente",
-    price: "12 000 FCFA",
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",
-  },
-  {
-    id: "plomberie",
-    name: "Plombier (intervention)",
-    category: "Plomberie",
-    price: "8 000 FCFA",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1607472829122-63f2c07e9e4a?w=600",
-  },
-  {
-    id: "peinture",
-    name: "Peintre en bâtiment (m²)",
-    category: "Peinture",
-    price: "2 500 FCFA",
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600",
-  },
-  {
-    id: "soudure",
-    name: "Soudeur (intervention)",
-    category: "Soudure",
-    price: "10 000 FCFA",
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600",
-  },
-];
-
 export default function ConstructionScreen() {
   const router = useRouter();
   const [activeFilter, setActiveFilter] = useState("Tous");
@@ -104,7 +31,7 @@ export default function ConstructionScreen() {
   const filtered =
     activeFilter === "Tous"
       ? services
-      : services.filter((s) => s.category === activeFilter);
+      : services.filter((service) => service.category === activeFilter);
 
   return (
     <View className="flex-1 bg-[#071D33]">
@@ -112,7 +39,6 @@ export default function ConstructionScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* HEADER */}
         <View className="flex-row items-center justify-between px-5 pt-16">
           <TouchableOpacity
             onPress={() => router.back()}
@@ -128,12 +54,11 @@ export default function ConstructionScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* SEARCH */}
         <View className="mx-5 mt-6 flex-row items-center rounded-2xl bg-[#102A43] px-4">
           <Ionicons name="search-outline" size={22} color="#8FA0B3" />
 
           <TextInput
-            placeholder="Maçon, plombier, peintre..."
+            placeholder="Macon, plombier, peintre..."
             placeholderTextColor="#8295AA"
             className="ml-3 flex-1 py-4 text-[15px] text-white"
           />
@@ -143,19 +68,19 @@ export default function ConstructionScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* FILTERS */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
           className="mt-5"
         >
-          {filters.map((f) => {
-            const active = f === activeFilter;
+          {filters.map((filter) => {
+            const active = filter === activeFilter;
+
             return (
               <TouchableOpacity
-                key={f}
-                onPress={() => setActiveFilter(f)}
+                key={filter}
+                onPress={() => setActiveFilter(filter)}
                 className={`rounded-full px-4 py-2.5 ${
                   active ? "bg-[#FFD21C]" : "bg-[#102A43]"
                 }`}
@@ -165,18 +90,19 @@ export default function ConstructionScreen() {
                     active ? "text-[#071D33]" : "text-[#8FA0B3]"
                   }`}
                 >
-                  {f}
+                  {filter}
                 </Text>
               </TouchableOpacity>
             );
           })}
         </ScrollView>
 
-        {/* SERVICE GRID */}
         <View className="mt-6 flex-row flex-wrap justify-between px-5">
           {filtered.map((service) => (
             <TouchableOpacity
               key={service.id}
+              activeOpacity={0.9}
+              onPress={() => router.push(`/construction/${service.id}`)}
               className="mb-4 w-[47%] overflow-hidden rounded-[22px] bg-white"
             >
               <View style={{ height: 120, width: "100%", position: "relative" }}>
@@ -211,9 +137,9 @@ export default function ConstructionScreen() {
                     {service.price}
                   </Text>
 
-                  <TouchableOpacity className="h-7 w-7 items-center justify-center rounded-full bg-[#FFD21C]">
-                    <Ionicons name="add" size={16} color="#071D33" />
-                  </TouchableOpacity>
+                  <View className="h-7 w-7 items-center justify-center rounded-full bg-[#FFD21C]">
+                    <Ionicons name="chevron-forward" size={16} color="#071D33" />
+                  </View>
                 </View>
               </View>
             </TouchableOpacity>

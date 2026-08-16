@@ -10,70 +10,9 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
-const filters = ["Tous", "Rumba", "Afrobeat", "Gospel", "Hip-Hop", "Zouk"];
+import { tracks } from "./tracks";
 
-const tracks = [
-  {
-    id: "rumba-1",
-    name: "Mélodie du Congo",
-    artist: "Orchestre Bantous",
-    category: "Rumba",
-    price: "500 FCFA",
-    rating: "4.9",
-    image:
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600",
-  },
-  {
-    id: "rumba-2",
-    name: "Nostalgie",
-    artist: "Les Merveilles",
-    category: "Rumba",
-    price: "500 FCFA",
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=600",
-  },
-  {
-    id: "afro-1",
-    name: "Brazza Vibes",
-    artist: "DJ Malonga",
-    category: "Afrobeat",
-    price: "700 FCFA",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600",
-  },
-  {
-    id: "gospel-1",
-    name: "Louange du matin",
-    artist: "Chœur Sion",
-    category: "Gospel",
-    price: "500 FCFA",
-    rating: "4.8",
-    image:
-      "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=600",
-  },
-  {
-    id: "hiphop-1",
-    name: "Rue Poto-Poto",
-    artist: "MC Steve",
-    category: "Hip-Hop",
-    price: "600 FCFA",
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600",
-  },
-  {
-    id: "zouk-1",
-    name: "Douce Soirée",
-    artist: "Kizzy",
-    category: "Zouk",
-    price: "500 FCFA",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600",
-  },
-];
+const filters = ["Tous", "Rumba", "Afrobeat", "Gospel", "Hip-Hop", "Zouk"];
 
 export default function MusiqueScreen() {
   const router = useRouter();
@@ -82,7 +21,7 @@ export default function MusiqueScreen() {
   const filtered =
     activeFilter === "Tous"
       ? tracks
-      : tracks.filter((t) => t.category === activeFilter);
+      : tracks.filter((track) => track.category === activeFilter);
 
   return (
     <View className="flex-1 bg-[#071D33]">
@@ -90,7 +29,6 @@ export default function MusiqueScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* HEADER */}
         <View className="flex-row items-center justify-between px-5 pt-16">
           <TouchableOpacity
             onPress={() => router.back()}
@@ -106,7 +44,6 @@ export default function MusiqueScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* SEARCH */}
         <View className="mx-5 mt-6 flex-row items-center rounded-2xl bg-[#102A43] px-4">
           <Ionicons name="search-outline" size={22} color="#8FA0B3" />
 
@@ -121,19 +58,19 @@ export default function MusiqueScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* FILTERS */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
           className="mt-5"
         >
-          {filters.map((f) => {
-            const active = f === activeFilter;
+          {filters.map((filter) => {
+            const active = filter === activeFilter;
+
             return (
               <TouchableOpacity
-                key={f}
-                onPress={() => setActiveFilter(f)}
+                key={filter}
+                onPress={() => setActiveFilter(filter)}
                 className={`rounded-full px-4 py-2.5 ${
                   active ? "bg-[#FFD21C]" : "bg-[#102A43]"
                 }`}
@@ -143,18 +80,19 @@ export default function MusiqueScreen() {
                     active ? "text-[#071D33]" : "text-[#8FA0B3]"
                   }`}
                 >
-                  {f}
+                  {filter}
                 </Text>
               </TouchableOpacity>
             );
           })}
         </ScrollView>
 
-        {/* TRACK GRID */}
         <View className="mt-6 flex-row flex-wrap justify-between px-5">
           {filtered.map((track) => (
             <TouchableOpacity
               key={track.id}
+              activeOpacity={0.9}
+              onPress={() => router.push(`/musique/${track.id}`)}
               className="mb-4 w-[47%] overflow-hidden rounded-[22px] bg-white"
             >
               <View style={{ height: 120, width: "100%", position: "relative" }}>
@@ -198,9 +136,9 @@ export default function MusiqueScreen() {
                     {track.price}
                   </Text>
 
-                  <TouchableOpacity className="h-7 w-7 items-center justify-center rounded-full bg-[#FFD21C]">
-                    <Ionicons name="add" size={16} color="#071D33" />
-                  </TouchableOpacity>
+                  <View className="h-7 w-7 items-center justify-center rounded-full bg-[#FFD21C]">
+                    <Ionicons name="chevron-forward" size={16} color="#071D33" />
+                  </View>
                 </View>
               </View>
             </TouchableOpacity>
